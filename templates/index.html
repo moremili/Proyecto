@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Recetario{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Recetario de Cocina</h1>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>TP2 - Entregar en GitHub</p>
+  </footer>
+</body>
+</html>
+
+{% extends 'base.html' %}
+{% block title %}Inicio - Recetario{% endblock %}
+
+{% block content %}
+  <section class="grid">
+    {% for r in rows %}
+      <article class="card">
+        <h3>{{ r['titulo'] }}</h3>
+        <p class="categoria">Categoria: {{ r['categoria'] }}</p>
+        <p>{{ r['contenido'] }}</p>
+
+        {% set u = r['url_imagen'] %}
+        {% if u %}
+          {% if u.startswith('http') %}
+            <img src="{{ u }}" alt="{{ r['titulo'] }}">
+          {% else %}
+            <img src="{{ url_for('static', filename=u) }}" alt="{{ r['titulo'] }}">
+          {% endif %}
+        {% else %}
+          <div class="sin-img">Sin imagen</div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
